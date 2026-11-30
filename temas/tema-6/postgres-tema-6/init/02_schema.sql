@@ -1,4 +1,5 @@
--- Esquema básico (sin índices secundarios) para comparar antes/después
+-- Un cliente puede tener muchas llamadas. La PK identifica cada cliente y
+-- PostgreSQL crea automáticamente un índice B-tree único para garantizarla.
 CREATE TABLE IF NOT EXISTS clientes (
   id           BIGSERIAL PRIMARY KEY,
   nombre       TEXT NOT NULL,
@@ -7,6 +8,8 @@ CREATE TABLE IF NOT EXISTS clientes (
   fecha_alta   DATE NOT NULL DEFAULT CURRENT_DATE
 );
 
+-- La FK impide registrar llamadas de clientes inexistentes. PostgreSQL no
+-- crea un índice en llamadas.cliente_id al declarar esta restricción.
 CREATE TABLE IF NOT EXISTS llamadas (
   id             BIGSERIAL PRIMARY KEY,
   cliente_id     BIGINT NOT NULL REFERENCES clientes(id),
@@ -17,6 +20,5 @@ CREATE TABLE IF NOT EXISTS llamadas (
   costo_eur      NUMERIC(6,2) NOT NULL
 );
 
--- Índices mínimos obligatorios sólo por PK/FK (los crea el motor automáticamente).
--- Nada más aquí: queremos medir primero sin índices secundarios.
--- Los índices secundarios los añadiremos después en otro script.
+-- La tabla llamadas también empieza con su índice de PK. Ejecuta las consultas
+-- de referencia antes de añadir los índices secundarios de la práctica.
