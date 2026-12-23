@@ -4,5 +4,4 @@
 
 En este directorio encontrarás ejercicios similares a los que resolverás en el examen de la asignatura.
 
-> [!NOTE]
-> Sección en construcción
+1. [Sistema de Gestión de Viajes en el Tiempo](viajes-en-el-tiempo/README.md)
